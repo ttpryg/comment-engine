@@ -49,6 +49,19 @@ class UlidTest extends TestCase
         $this->assertCount(100, array_unique($ids));
     }
 
+    public function test_generated_ids_are_monotonic_within_the_same_millisecond(): void
+    {
+        $ids = [];
+        for ($i = 0; $i < 200; $i++) {
+            $ids[] = Ulid::generate('cmt_');
+        }
+
+        $sorted = $ids;
+        sort($sorted, SORT_STRING);
+
+        $this->assertSame($sorted, $ids, 'ULIDs must increase in creation order so ORDER BY id is stable.');
+    }
+
     public function test_comment_generates_ulid_when_id_omitted(): void
     {
         $comment = new Comment('content', 10, 7, 'Hello');
