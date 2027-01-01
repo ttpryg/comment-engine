@@ -12,11 +12,11 @@ use Ttpryg\CommentEngine\Domain\Exception\CommentAccessDeniedException;
 use Ttpryg\CommentEngine\Domain\Exception\CommentNotFoundException;
 use Ttpryg\CommentEngine\Domain\Repository\CommentRepositoryInterface;
 
-final class UpdateCommentUseCase
+final readonly class UpdateCommentUseCase
 {
     public function __construct(
-        private readonly CommentRepositoryInterface $commentRepository,
-        private readonly ?EventDispatcherInterface $eventDispatcher = null
+        private CommentRepositoryInterface $commentRepository,
+        private ?EventDispatcherInterface $eventDispatcher = null
     ) {}
 
     public function execute(int|string|null $tenantId, int|string $id, string $body, int|string $actorId): Comment
