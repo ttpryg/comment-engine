@@ -20,11 +20,12 @@ class InMemoryCommentRepositoryTest extends TestCase
         $comment = $repository->save(new Comment('content', 10, 7, 'Hello'));
         $second = $repository->save(new Comment('content', 10, 8, 'World'));
 
-        $this->assertSame(1, $comment->getId());
-        $this->assertSame(2, $second->getId());
-        $this->assertSame($comment, $repository->findById(tenantId: null, id: 1));
-        $this->assertSame($second, $repository->findById(tenantId: null, id: '2'));
-        $this->assertNull($repository->findById(tenantId: null, id: 999));
+        $this->assertStringStartsWith('cmt_', (string) $comment->getId());
+        $this->assertStringStartsWith('cmt_', (string) $second->getId());
+        $this->assertNotSame($comment->getId(), $second->getId());
+        $this->assertSame($comment, $repository->findById(tenantId: null, id: $this->idOf($comment)));
+        $this->assertSame($second, $repository->findById(tenantId: null, id: $this->idOf($second)));
+        $this->assertNull($repository->findById(tenantId: null, id: 'missing-comment'));
     }
 
     public function test_public_listing_scopes_to_the_exact_target_and_defaults_to_approved(): void
@@ -163,14 +164,25 @@ class InMemoryCommentRepositoryTest extends TestCase
         $this->assertFalse($repository->restore(tenantId: null, id: 999));
     }
 
-    public function test_save_always_assigns_a_new_identifier(): void
+    public function test_save_keeps_an_explicit_identifier(): void
     {
         $repository = new InMemoryCommentRepository;
 
         $comment = new Comment('content', 10, 7, 'Hello', id: 50);
 
         $this->assertSame($comment, $repository->save($comment));
-        $this->assertSame(1, $comment->getId());
+        $this->assertSame(50, $comment->getId());
+        $this->assertSame($comment, $repository->findById(tenantId: null, id: 50));
+    }
+
+    public function test_save_generates_a_ulid_when_the_id_is_omitted(): void
+    {
+        $repository = new InMemoryCommentRepository;
+
+        $comment = $repository->save(new Comment('content', 10, 7, 'Hello'));
+
+        $this->assertStringStartsWith(Comment::DEFAULT_ID_PREFIX, (string) $comment->getId());
+        $this->assertSame(30, strlen((string) $comment->getId()));
     }
 
     public function test_update_requires_an_existing_comment(): void

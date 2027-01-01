@@ -12,13 +12,12 @@ use Ttpryg\CommentEngine\Domain\Enum\CommentStatus;
 use Ttpryg\CommentEngine\Domain\Exception\InvalidCommentTenantException;
 use Ttpryg\CommentEngine\Domain\Exception\InvalidOrderByException;
 use Ttpryg\CommentEngine\Domain\Repository\CommentRepositoryInterface;
+use Ttpryg\CommentEngine\Domain\ValueObject\Ulid;
 
 class InMemoryCommentRepository implements CommentRepositoryInterface
 {
     /** @var array<int|string, Comment> */
     private array $comments = [];
-
-    private int $autoIncrement = 1;
 
     /**
      * @var array<int, string>
@@ -149,8 +148,13 @@ class InMemoryCommentRepository implements CommentRepositoryInterface
 
     public function save(Comment $comment): Comment
     {
-        $id = $this->autoIncrement++;
-        $comment->setId($id);
+        $id = $comment->getId();
+
+        if ($id === null) {
+            $id = Ulid::generate(Comment::DEFAULT_ID_PREFIX);
+            $comment->setId($id);
+        }
+
         $this->comments[$id] = $comment;
 
         return $comment;

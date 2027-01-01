@@ -38,7 +38,7 @@ class CommentServiceTest extends TestCase
             body: '  Nice post  '
         ));
 
-        $this->assertSame(1, $comment->getId());
+        $this->assertStringStartsWith('cmt_', (string) $comment->getId());
         $this->assertSame('Nice post', $comment->getBody());
         $this->assertSame('pending', $comment->getStatus());
         $this->assertNotNull($repository->findById(tenantId: null, id: $this->idOf($comment)));
@@ -60,7 +60,8 @@ class CommentServiceTest extends TestCase
             parentId: $this->idOf($parent)
         ));
 
-        $this->assertSame(2, $reply->getId());
+        $this->assertStringStartsWith('cmt_', (string) $reply->getId());
+        $this->assertNotSame($this->idOf($parent), $reply->getId());
         $this->assertSame($this->idOf($parent), $reply->getParentId());
     }
 

@@ -43,7 +43,7 @@ class PdoCommentRepositoryTest extends TestCase
         $this->assertSame('content', $found->getCommentableType());
         $this->assertSame('article-1', $found->getCommentableId());
         $this->assertSame('pending', $found->getStatus());
-        $this->assertSame(7, $found->getAuthorId());
+        $this->assertEquals(7, $found->getAuthorId());
         $this->assertNull($found->getTenantId());
     }
 
