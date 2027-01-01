@@ -4,7 +4,7 @@
 
 ## 🌟 Key Features
 
-- **Framework Agnostic**: Works in any PHP 8.1+ project (Vanilla PHP, Slim, Laravel, Symfony, CodeIgniter).
+- **Framework Agnostic**: Works in any PHP 8.2+ project (Vanilla PHP, Slim, Laravel, Symfony, CodeIgniter).
 - **PSR-14 Events**: `CommentCreatedEvent`, `CommentUpdatedEvent`, `CommentDeletedEvent`, `CommentApprovedEvent`, `CommentRejectedEvent`, and `CommentMarkedAsSpamEvent` are dispatched through `Psr\EventDispatcher\EventDispatcherInterface`, so any compliant dispatcher can be used.
 - **Threaded Comments**: Optional `parentId` for replies; replies must reference an existing parent on the same commentable resource.
 - **Moderation Lifecycle**: Comments start as `pending` and can be `approved`, `rejected`, or marked as `spam`.
@@ -23,7 +23,7 @@
 composer require ttpryg/comment-engine
 ```
 
-> **Requirements:** PHP 8.1 or higher with the `mbstring` extension. The bundled PDO adapter also needs `pdo` plus the driver for your database.
+> **Requirements:** PHP 8.2 or higher with the `mbstring` extension. The bundled PDO adapter also needs `pdo` plus the driver for your database.
 >
 > Install `ttpryg/event-dispatcher` if you need a PSR-14 dispatcher implementation.
 
@@ -208,7 +208,7 @@ MySQL integration tests are skipped unless `COMMENT_ENGINE_MYSQL_DSN` is set (op
 
 ### Docker
 
-A PHP 8.1 CLI image and a MySQL 8 service are provided so the full suite — including MySQL integration — runs without a local PHP installation. The container runs as UID/GID `1000` by default; pass your own IDs if they differ:
+A PHP 8.2 CLI image and a MySQL 8 service are provided so the full suite — including MySQL integration — runs without a local PHP installation. The container runs as UID/GID `1000` by default; pass your own IDs if they differ:
 
 ```bash
 docker compose build
@@ -223,7 +223,7 @@ The `app` service waits for MySQL to become healthy before starting, so `compose
 
 Run an interactive shell with `docker compose run --rm app bash`.
 
-CI runs the same checks on PHP 8.1, 8.2, and 8.3 via GitHub Actions (`.github/workflows/tests.yml`), plus a dedicated MySQL 8 integration job. Dependabot keeps Composer and GitHub Actions dependencies up to date.
+CI runs the same checks on PHP 8.2, 8.2, and 8.3 via GitHub Actions (`.github/workflows/tests.yml`), plus a dedicated MySQL 8 integration job. Dependabot keeps Composer and GitHub Actions dependencies up to date.
 
 ---
 
