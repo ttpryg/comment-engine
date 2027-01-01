@@ -13,6 +13,7 @@
 - **Optional Tenancy**: a nullable `tenant_id` scopes every read and write. Pass a tenant to isolate comments, or `null` for the previous unscoped behaviour.
 - **Explicit Use Cases**: create, update, delete, and moderate actions live in `Application\UseCase`, with `CommentService` as a convenience facade.
 - **Security Hardening**: order-by whitelist, clamped pagination (1–100 rows), validated table names, and parameterized PDO queries throughout.
+- **ULID Identifiers**: comment IDs are generated as ULIDs with a configurable prefix (`cmt_`) — lexicographically sortable, collision‑resistant, and always 30 characters (4‑char prefix + 26‑char ULID) to fit the `VARCHAR(30)` `id`/`parent_id` columns. IDs are created by the `Comment` entity itself, so pass your own `id` to the constructor to keep a custom value.
 - **Persistence Adapters**: PDO for production (MySQL/MariaDB/SQLite) and an in-memory repository for tests and prototypes.
 
 ---
@@ -155,11 +156,11 @@ The migration creates the `comments` table plus indexes for target listings, aut
 
 ```sql
 CREATE TABLE comments (
-    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    id VARCHAR(30) CHARACTER SET ascii COLLATE ascii_bin NOT NULL PRIMARY KEY COMMENT 'ULID comment (cmt_ + 26 char)',
     commentable_type VARCHAR(50) NOT NULL,
     commentable_id VARCHAR(100) NOT NULL,
-    parent_id BIGINT UNSIGNED NULL,
-    author_id BIGINT UNSIGNED NULL,
+    parent_id VARCHAR(30) CHARACTER SET ascii COLLATE ascii_bin NULL COMMENT 'ULID parent comment',
+    author_id VARCHAR(30) CHARACTER SET ascii COLLATE ascii_bin NULL COMMENT 'ID User (AuthUser, ULID usr_)',
     tenant_id VARCHAR(100) NULL,
     body TEXT NOT NULL,
     status ENUM('pending', 'approved', 'rejected', 'spam') NOT NULL DEFAULT 'pending',

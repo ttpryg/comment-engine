@@ -8,12 +8,12 @@ use DateTimeImmutable;
 use InvalidArgumentException;
 use PDO;
 use PDOStatement;
-use RuntimeException;
 use Ttpryg\CommentEngine\Domain\Entity\Comment;
 use Ttpryg\CommentEngine\Domain\Enum\CommentStatus;
 use Ttpryg\CommentEngine\Domain\Exception\InvalidCommentTenantException;
 use Ttpryg\CommentEngine\Domain\Exception\InvalidOrderByException;
 use Ttpryg\CommentEngine\Domain\Repository\CommentRepositoryInterface;
+use Ttpryg\CommentEngine\Domain\ValueObject\Ulid;
 
 class PdoCommentRepository implements CommentRepositoryInterface
 {
@@ -189,12 +189,19 @@ class PdoCommentRepository implements CommentRepositoryInterface
 
     public function save(Comment $comment): Comment
     {
+        $id = $comment->getId();
+        if ($id === null) {
+            $id = Ulid::generate(Comment::DEFAULT_ID_PREFIX);
+            $comment->setId($id);
+        }
+
         $sql = "INSERT INTO {$this->table}
-                (commentable_type, commentable_id, parent_id, author_id, tenant_id, body, status, created_at, updated_at, deleted_at)
-                VALUES (:commentable_type, :commentable_id, :parent_id, :author_id, :tenant_id, :body, :status, :created_at, :updated_at, :deleted_at)";
+                (id, commentable_type, commentable_id, parent_id, author_id, tenant_id, body, status, created_at, updated_at, deleted_at)
+                VALUES (:id, :commentable_type, :commentable_id, :parent_id, :author_id, :tenant_id, :body, :status, :created_at, :updated_at, :deleted_at)";
 
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute([
+            'id' => $id,
             'commentable_type' => $comment->getCommentableType(),
             'commentable_id' => (string) $comment->getCommentableId(),
             'parent_id' => $comment->getParentId(),
@@ -206,13 +213,6 @@ class PdoCommentRepository implements CommentRepositoryInterface
             'updated_at' => $comment->getUpdatedAt()->format('Y-m-d H:i:s'),
             'deleted_at' => $comment->getDeletedAt()?->format('Y-m-d H:i:s'),
         ]);
-
-        $id = $this->pdo->lastInsertId();
-        if ($id === false) {
-            throw new RuntimeException('Failed to retrieve the inserted comment ID.');
-        }
-
-        $comment->setId($id);
 
         return $comment;
     }

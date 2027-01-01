@@ -44,11 +44,11 @@ return new class extends Migration
     {
         if ($this->isMysql($pdo)) {
             return 'CREATE TABLE IF NOT EXISTS comments (
-                id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+                id VARCHAR(30) CHARACTER SET ascii COLLATE ascii_bin NOT NULL PRIMARY KEY,
                 commentable_type VARCHAR(50) NOT NULL,
                 commentable_id VARCHAR(100) NOT NULL,
-                parent_id BIGINT UNSIGNED NULL,
-                author_id BIGINT UNSIGNED NULL,
+                parent_id VARCHAR(30) CHARACTER SET ascii COLLATE ascii_bin NULL,
+                author_id VARCHAR(30) CHARACTER SET ascii COLLATE ascii_bin NULL,
                 body TEXT NOT NULL,
                 status ENUM(\'pending\', \'approved\', \'rejected\', \'spam\') NOT NULL DEFAULT \'pending\',
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -59,11 +59,11 @@ return new class extends Migration
         }
 
         return 'CREATE TABLE IF NOT EXISTS comments (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            id VARCHAR(30) NOT NULL PRIMARY KEY,
             commentable_type VARCHAR(50) NOT NULL,
             commentable_id VARCHAR(100) NOT NULL,
-            parent_id INTEGER NULL,
-            author_id INTEGER NULL,
+            parent_id VARCHAR(30) NULL,
+            author_id VARCHAR(30) NULL,
             body TEXT NOT NULL,
             status VARCHAR(20) NOT NULL DEFAULT \'pending\',
             created_at DATETIME DEFAULT CURRENT_TIMESTAMP,

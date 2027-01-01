@@ -13,9 +13,13 @@ use Ttpryg\CommentEngine\Domain\Exception\InvalidCommentParentException;
 use Ttpryg\CommentEngine\Domain\Exception\InvalidCommentStatusException;
 use Ttpryg\CommentEngine\Domain\Exception\InvalidCommentTargetException;
 use Ttpryg\CommentEngine\Domain\Exception\InvalidCommentTenantException;
+use Ttpryg\CommentEngine\Domain\ValueObject\Ulid;
 
 class Comment
 {
+    /** Prefix ULID bawaan untuk id comment (maksimal 4 karakter). */
+    public const DEFAULT_ID_PREFIX = 'cmt_';
+
     public const MAX_BODY_LENGTH = 10000;
 
     public const MAX_COMMENTABLE_ID_LENGTH = 100;
@@ -32,6 +36,8 @@ class Comment
 
     private readonly int|string|null $parentId;
 
+    private int|string $id;
+
     private string $body;
 
     private CommentStatus $status;
@@ -47,19 +53,20 @@ class Comment
         string $body,
         CommentStatus|string $status = CommentStatus::PENDING,
         int|string|null $parentId = null,
-        private int|string|null $id = null,
+        int|string|null $id = null,
         ?DateTimeInterface $createdAt = null,
         ?DateTimeInterface $updatedAt = null,
         private ?DateTimeInterface $deletedAt = null,
         int|string|null $tenantId = null
     ) {
+        $this->id = $id ?? Ulid::generate(self::DEFAULT_ID_PREFIX);
         $this->commentableType = $this->normalizeCommentableType($commentableType);
         $this->commentableId = $this->normalizeCommentableId($commentableId);
         $this->authorId = $this->normalizeAuthorId($authorId);
         $this->tenantId = $this->normalizeTenantId($tenantId);
         $this->parentId = $this->normalizeParentId($parentId);
 
-        if ($this->id !== null && $this->parentId !== null && (string) $this->id === (string) $this->parentId) {
+        if ($this->parentId !== null && (string) $this->id === (string) $this->parentId) {
             throw InvalidCommentParentException::selfReference();
         }
 

@@ -21,7 +21,8 @@ class CommentEntityTest extends TestCase
     {
         $comment = new Comment(' content ', '10', 7, '  Hello world  ');
 
-        $this->assertNull($comment->getId());
+        $this->assertStringStartsWith(Comment::DEFAULT_ID_PREFIX, (string) $comment->getId());
+        $this->assertSame(30, strlen((string) $comment->getId()));
         $this->assertSame('content', $comment->getCommentableType());
         $this->assertSame('10', $comment->getCommentableId());
         $this->assertSame(7, $comment->getAuthorId());
