@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace Ttpryg\CommentEngine\Application\DTO;
 
-final class CreateCommentRequest
+final readonly class CreateCommentRequest
 {
     public function __construct(
-        public readonly int|string|null $tenantId,
-        public readonly string $commentableType,
-        public readonly int|string $commentableId,
-        public readonly int|string|null $authorId,
-        public readonly string $body,
-        public readonly int|string|null $parentId = null
+        public int|string|null $tenantId,
+        public string $commentableType,
+        public int|string $commentableId,
+        public int|string|null $authorId,
+        public string $body,
+        public int|string|null $parentId = null
     ) {}
 }

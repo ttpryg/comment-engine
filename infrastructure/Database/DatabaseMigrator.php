@@ -13,9 +13,9 @@ use Ttpryg\DatabaseMigrator\MigrationRunner;
  * Migrations live in `database/migrations/` and are tracked in the
  * `comment_engine_migrations` table so `migrate()` can be run repeatedly.
  */
-final class DatabaseMigrator
+final readonly class DatabaseMigrator
 {
-    private readonly MigrationRunner $migrationRunner;
+    private MigrationRunner $migrationRunner;
 
     public function __construct(
         PDO $pdo,

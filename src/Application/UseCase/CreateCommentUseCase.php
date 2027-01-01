@@ -12,11 +12,11 @@ use Ttpryg\CommentEngine\Domain\Exception\CommentNotFoundException;
 use Ttpryg\CommentEngine\Domain\Exception\InvalidCommentParentException;
 use Ttpryg\CommentEngine\Domain\Repository\CommentRepositoryInterface;
 
-final class CreateCommentUseCase
+final readonly class CreateCommentUseCase
 {
     public function __construct(
-        private readonly CommentRepositoryInterface $commentRepository,
-        private readonly ?EventDispatcherInterface $eventDispatcher = null
+        private CommentRepositoryInterface $commentRepository,
+        private ?EventDispatcherInterface $eventDispatcher = null
     ) {}
 
     public function execute(CreateCommentRequest $request): Comment

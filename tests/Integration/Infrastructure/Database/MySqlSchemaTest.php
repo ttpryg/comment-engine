@@ -145,6 +145,6 @@ class MySqlSchemaTest extends TestCase
 
     private function idOf(Comment $comment): int|string
     {
-        return $comment->getId() ?? throw new \RuntimeException('Expected a persisted comment.');
+        return $comment->getId() ?? throw new RuntimeException('Expected a persisted comment.');
     }
 }

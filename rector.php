@@ -12,7 +12,7 @@ return RectorConfig::configure()
         __DIR__.'/database/migrations',
         __DIR__.'/tests',
     ])
-    ->withPhpSets(php81: true)
+    ->withPhpSets(php82: true)
     ->withSets([
         SetList::CODE_QUALITY,
         SetList::DEAD_CODE,

@@ -6,9 +6,9 @@ namespace Ttpryg\CommentEngine\Domain\Event;
 
 use Ttpryg\CommentEngine\Domain\Entity\Comment;
 
-final class CommentUpdatedEvent
+final readonly class CommentUpdatedEvent
 {
     public function __construct(
-        public readonly Comment $comment
+        public Comment $comment
     ) {}
 }

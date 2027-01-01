@@ -7,6 +7,7 @@ namespace Ttpryg\CommentEngine\Tests\Unit\Infrastructure\Persistence\InMemory;
 use DateTimeImmutable;
 use PHPUnit\Framework\TestCase;
 use Ttpryg\CommentEngine\Domain\Entity\Comment;
+use Ttpryg\CommentEngine\Domain\Exception\InvalidCommentTenantException;
 use Ttpryg\CommentEngine\Domain\Exception\InvalidOrderByException;
 use Ttpryg\CommentEngine\Infrastructure\Persistence\InMemory\InMemoryCommentRepository;
 
@@ -274,7 +275,7 @@ class InMemoryCommentRepositoryTest extends TestCase
     {
         $repository = new InMemoryCommentRepository;
 
-        $this->expectException(\Ttpryg\CommentEngine\Domain\Exception\InvalidCommentTenantException::class);
+        $this->expectException(InvalidCommentTenantException::class);
 
         $repository->findById(tenantId: '  ', id: 1);
     }
@@ -283,7 +284,7 @@ class InMemoryCommentRepositoryTest extends TestCase
     {
         $repository = new InMemoryCommentRepository;
 
-        $this->expectException(\Ttpryg\CommentEngine\Domain\Exception\InvalidCommentTenantException::class);
+        $this->expectException(InvalidCommentTenantException::class);
 
         $repository->findById(tenantId: str_repeat('a', 101), id: 1);
     }

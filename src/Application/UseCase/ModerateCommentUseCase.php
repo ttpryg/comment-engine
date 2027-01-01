@@ -16,11 +16,11 @@ use Ttpryg\CommentEngine\Domain\Exception\InvalidCommentStatusException;
 use Ttpryg\CommentEngine\Domain\Exception\InvalidModerationStatusException;
 use Ttpryg\CommentEngine\Domain\Repository\CommentRepositoryInterface;
 
-final class ModerateCommentUseCase
+final readonly class ModerateCommentUseCase
 {
     public function __construct(
-        private readonly CommentRepositoryInterface $commentRepository,
-        private readonly ?EventDispatcherInterface $eventDispatcher = null
+        private CommentRepositoryInterface $commentRepository,
+        private ?EventDispatcherInterface $eventDispatcher = null
     ) {}
 
     public function execute(
